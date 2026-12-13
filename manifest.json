@@ -2,17 +2,23 @@
   "name": "ADF Foods Ltd. — Quality Management System",
   "short_name": "ADF QMS",
   "description": "Quality Assurance & Control QMS/DMS Portal for ADF Foods Ltd.",
-  "start_url": "/index.html",
-  "scope": "/",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#090E0C",
   "theme_color": "#0B1310",
   "icons": [
     {
-      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzBCMTMxMCIvPgogIDxyZWN0IHg9IjI0IiB5PSIyNCIgd2lkdGg9IjQ2NCIgaGVpZ2h0PSI0NjQiIHJ4PSI5MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjU5RTBCIiBzdHJva2Utd2lkdGg9IjEwIi8+CiAgPHRleHQgeD0iMjU2IiB5PSIyMTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIxMTIiIGZpbGw9IiNGM0Y3RjUiPkFERjwvdGV4dD4KICA8dGV4dCB4PSIyNTYiIHk9IjMxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIiBmb250LXNpemU9IjY4IiBmaWxsPSIjMTBCOTgxIj5RTVM8L3RleHQ+CiAgPHJlY3QgeD0iMTE2IiB5PSIzNTYiIHdpZHRoPSIyODAiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjRjU5RTBCIi8+Cjwvc3ZnPg==",
-      "sizes": "192x192 512x512",
-      "type": "image/svg+xml",
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
