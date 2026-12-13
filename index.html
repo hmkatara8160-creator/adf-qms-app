@@ -1,0 +1,3240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B1310" />
+  <title>ADF Foods Ltd. — Quality Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #10B981;
+      --primary-hover: #059669;
+      --primary-glow: rgba(16, 185, 129, 0.16);
+      --accent: #F59E0B;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --bg-canvas: #090E0C;
+      --bg-elevated: #111916;
+      --bg-card: #151F1B;
+      --bg-card-hover: #1A2722;
+      --bg-input: #0D1411;
+      --text-main: #F3F7F5;
+      --text-muted: #94A89F;
+      --border: #23332C;
+      --border-strong: #2F453B;
+      --success: #34D399;
+      --success-bg: rgba(52, 211, 153, 0.14);
+      --warning: #FBBF24;
+      --warning-bg: rgba(251, 191, 36, 0.14);
+      --danger: #F87171;
+      --danger-bg: rgba(248, 113, 113, 0.14);
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.65);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 92%, rgba(245, 158, 11, 0.07), transparent 38%),
+        var(--bg-canvas);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .brand-title {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #06140F;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #181102;
+    }
+
+    .btn-accent:hover {
+      background: #D97706;
+      color: #FFFFFF;
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 10px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--primary-glow);
+      color: var(--text-main);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .badge-success {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .badge-warning {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .badge-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .badge-neutral {
+      background: var(--primary-glow);
+      color: var(--primary);
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #132A22 0%, #0B1713 100%);
+      border: 1.5px solid rgba(245, 158, 11, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #FFFFFF;
+    }
+
+    .brand-logo-text {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+    }
+
+    .brand-logo-text span {
+      color: var(--accent);
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .auth-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-modal);
+      overflow: hidden;
+    }
+
+    .auth-header {
+      padding: 26px 26px 20px;
+      background: linear-gradient(155deg, #13261F 0%, #0B1310 100%);
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .auth-header .brand-mark {
+      margin-bottom: 12px;
+    }
+
+    .auth-header .brand-title {
+      font-size: 1.2rem;
+    }
+
+    .auth-header p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .auth-body {
+      padding: 24px 26px 26px;
+    }
+
+    .auth-tabs {
+      display: flex;
+      background: var(--bg-input);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      gap: 4px;
+    }
+
+    .auth-tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: var(--bg-card);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .form-control, .form-select, textarea.form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      background: var(--bg-input);
+    }
+
+    .form-control:focus, .form-select:focus, textarea.form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+
+    .form-row-inline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 0.82rem;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .link-btn:hover {
+      text-decoration: underline;
+      color: var(--accent);
+    }
+
+    .alert-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.83rem;
+      margin-bottom: 16px;
+      border: 1px solid transparent;
+    }
+
+    .alert-error {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+
+    .alert-success {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    .alert-info {
+      background: var(--accent-soft);
+      color: var(--warning);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .topbar {
+      height: 68px;
+      background: rgba(17, 25, 22, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      gap: 12px;
+    }
+
+    .topbar-brand-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      padding: 2px 4px;
+      border-radius: var(--radius-sm);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .profile-menu-container {
+      position: relative;
+    }
+
+    .profile-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 11px 5px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      cursor: pointer;
+    }
+
+    .profile-trigger:hover {
+      border-color: var(--primary);
+    }
+
+    .avatar-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #06140F;
+      font-weight: 800;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-identity {
+      text-align: left;
+      line-height: 1.2;
+    }
+
+    .profile-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      display: block;
+    }
+
+    .profile-dept {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .profile-dropdown {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 245px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-modal);
+      padding: 8px;
+      z-index: 50;
+    }
+
+    .dropdown-header {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 6px;
+    }
+
+    .dropdown-header strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .dropdown-header span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+
+    .dropdown-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .dropdown-item:hover {
+      background: var(--primary-glow);
+      color: var(--primary);
+    }
+
+    .dropdown-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 6px 0;
+    }
+
+    .dropdown-item.danger {
+      color: var(--danger);
+    }
+
+    .dropdown-item.danger:hover {
+      background: var(--danger-bg);
+    }
+
+    .main-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .hero-strip {
+      background: linear-gradient(135deg, #14261F 0%, #101A16 60%, #1A1911 100%);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-strip h1 {
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+    }
+
+    .hero-strip p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    /* Whole module card is directly clickable/touchable to open */
+    .module-box {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .module-box:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      background: var(--bg-card-hover);
+    }
+
+    .module-box:active {
+      transform: scale(0.99);
+    }
+
+    .module-box-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .module-icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-glow);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .module-top-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+    }
+
+    .module-count-pill {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Small 3-dots trigger inside each module */
+    .dots-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .dots-btn:hover {
+      background: var(--bg-elevated);
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+
+    .dots-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      min-width: 175px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-modal);
+      padding: 6px;
+      z-index: 40;
+    }
+
+    .dots-menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .dots-menu-item:hover {
+      background: var(--primary-glow);
+      color: var(--primary);
+    }
+
+    .dots-menu-item.danger {
+      color: var(--danger);
+    }
+
+    .dots-menu-item.danger:hover {
+      background: var(--danger-bg);
+    }
+
+    .module-box h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    .module-box p {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg-input);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .action-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-modal);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      font-size: 1rem;
+    }
+
+    .modal-body {
+      padding: 20px;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-input);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+
+    /* A4 Document Preparation & Header Layout */
+    .doc-workspace {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .doc-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .a4-sheet {
+      width: 100%;
+      max-width: 794px;
+      min-height: 1123px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      color: #111827;
+      padding: 28px 32px;
+      border-radius: 6px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      font-family: 'Inter', Arial, sans-serif;
+    }
+
+    .adf-doc-header {
+      width: 100%;
+      border: 1.5px solid #1F2937;
+      border-collapse: collapse;
+      margin-bottom: 18px;
+      font-size: 12px;
+      color: #111827;
+    }
+
+    .adf-doc-header td {
+      border: 1px solid #374151;
+      padding: 6px 10px;
+      vertical-align: middle;
+    }
+
+    .adf-logo-cell {
+      width: 132px;
+      text-align: center;
+      font-weight: 800;
+      color: #B91C1C;
+      background: #FFFFFF;
+      padding: 6px 8px !important;
+      vertical-align: middle !important;
+    }
+
+    .adf-logo-frame {
+      width: 100%;
+      max-width: 116px;
+      height: 64px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .adf-logo-cell img {
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+      aspect-ratio: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      .a4-sheet {
+        padding: 16px 14px;
+        min-height: auto;
+      }
+      .adf-doc-header {
+        font-size: 10.5px;
+      }
+      .adf-doc-header td {
+        padding: 5px 6px;
+      }
+      .adf-logo-cell {
+        width: 86px;
+        padding: 4px !important;
+      }
+      .adf-logo-frame {
+        max-width: 78px;
+        height: 52px;
+      }
+      .adf-hdr-label {
+        width: auto;
+        white-space: normal;
+      }
+    }
+
+    .adf-company-banner {
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #111827;
+    }
+
+    .adf-hdr-label {
+      font-weight: 700;
+      color: #1F2937;
+      background: #F9FAFB;
+      white-space: nowrap;
+      width: 125px;
+    }
+
+    .adf-hdr-val {
+      color: #111827;
+      font-weight: 500;
+    }
+
+    .a4-doc-body {
+      min-height: 760px;
+      padding: 12px 4px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #111827;
+      white-space: pre-wrap;
+      outline: none;
+    }
+
+    .a4-doc-body[contenteditable="true"]:focus {
+      background: #F8FAFC;
+      border-radius: 4px;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+      }
+      .topbar, .no-print, #authView, .modal-backdrop {
+        display: none !important;
+      }
+      .main-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      .doc-workspace {
+        display: block !important;
+      }
+      .a4-sheet {
+        max-width: 100% !important;
+        min-height: auto !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 12px 18px !important;
+      }
+    }
+
+
+    /* Custom A4 Tables with Row/Column Add, Delete & Merge */
+    .a4-tables-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    .a4-custom-table-card {
+      border: 1px solid #CBD5E1;
+      border-radius: 4px;
+      padding: 10px;
+      background: #FFFFFF;
+    }
+
+    .a4-table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+      padding: 6px;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 4px;
+    }
+
+    .a4-tool-btn {
+      border: 1px solid #94A3B8;
+      background: #FFFFFF;
+      color: #0F172A;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .a4-tool-btn:hover {
+      background: #E2E8F0;
+    }
+
+    .a4-tool-btn.active-merge {
+      background: #FEF3C7;
+      border-color: #D97706;
+      color: #92400E;
+    }
+
+    .a4-tool-btn.danger {
+      color: #991B1B;
+      border-color: #FCA5A5;
+    }
+
+    .a4-data-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 12px;
+      color: #111827;
+    }
+
+    .a4-data-table th,
+    .a4-data-table td {
+      border: 1px solid #374151;
+      padding: 6px 8px;
+      min-height: 28px;
+      word-wrap: break-word;
+      vertical-align: top;
+      position: relative;
+    }
+
+    .a4-data-table th {
+      background: #F8FAFC;
+      font-weight: 700;
+    }
+
+    .a4-cell-selected {
+      outline: 2px solid #059669 !important;
+      background: #ECFDF5 !important;
+    }
+
+    @media print {
+      .a4-table-toolbar, .no-print {
+        display: none !important;
+      }
+      .a4-custom-table-card {
+        border: none !important;
+        padding: 0 !important;
+      }
+      .a4-cell-selected {
+        outline: none !important;
+        background: transparent !important;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .profile-identity {
+        display: none;
+      }
+      .topbar {
+        padding: 0 14px;
+      }
+      .main-container {
+        padding: 16px;
+      }
+    }
+  </style>
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ADF QMS" />
+  <link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIkFERiBGb29kcyBMdGQuIOKAlCBRdWFsaXR5IE1hbmFnZW1lbnQgU3lzdGVtIiwgInNob3J0X25hbWUiOiAiQURGIFFNUyIsICJkZXNjcmlwdGlvbiI6ICJRdWFsaXR5IEFzc3VyYW5jZSAmIENvbnRyb2wgUU1TL0RNUyBQb3J0YWwgZm9yIEFERiBGb29kcyBMdGQuIiwgInN0YXJ0X3VybCI6ICIuIiwgInNjb3BlIjogIi4iLCAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwgIm9yaWVudGF0aW9uIjogInBvcnRyYWl0LXByaW1hcnkiLCAiYmFja2dyb3VuZF9jb2xvciI6ICIjMDkwRTBDIiwgInRoZW1lX2NvbG9yIjogIiMwQjEzMTAiLCAiaWNvbnMiOiBbeyJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpSUhacFpYZENiM2c5SWpBZ01DQTFNVElnTlRFeUlqNEtJQ0E4Y21WamRDQjNhV1IwYUQwaU5URXlJaUJvWldsbmFIUTlJalV4TWlJZ2NuZzlJakV4TWlJZ1ptbHNiRDBpSXpCQ01UTXhNQ0l2UGdvZ0lEeHlaV04wSUhnOUlqSTBJaUI1UFNJeU5DSWdkMmxrZEdnOUlqUTJOQ0lnYUdWcFoyaDBQU0kwTmpRaUlISjRQU0k1TWlJZ1ptbHNiRDBpYm05dVpTSWdjM1J5YjJ0bFBTSWpSalU1UlRCQ0lpQnpkSEp2YTJVdGQybGtkR2c5SWpFd0lpOCtDaUFnUEhSbGVIUWdlRDBpTWpVMklpQjVQU0l5TVRnaUlIUmxlSFF0WVc1amFHOXlQU0p0YVdSa2JHVWlJR1p2Ym5RdFptRnRhV3g1UFNKQmNtbGhiQ3dnYzJGdWN5MXpaWEpwWmlJZ1ptOXVkQzEzWldsbmFIUTlJamt3TUNJZ1ptOXVkQzF6YVhwbFBTSXhNVElpSUdacGJHdzlJaU5HTTBZM1JqVWlQa0ZFUmp3dmRHVjRkRDRLSUNBOGRHVjRkQ0I0UFNJeU5UWWlJSGs5SWpNeE5pSWdkR1Y0ZEMxaGJtTm9iM0k5SW0xcFpHUnNaU0lnWm05dWRDMW1ZVzFwYkhrOUlrRnlhV0ZzTENCellXNXpMWE5sY21sbUlpQm1iMjUwTFhkbGFXZG9kRDBpT0RBd0lpQm1iMjUwTFhOcGVtVTlJalk0SWlCbWFXeHNQU0lqTVRCQ09UZ3hJajVSVFZNOEwzUmxlSFErQ2lBZ1BISmxZM1FnZUQwaU1URTJJaUI1UFNJek5UWWlJSGRwWkhSb1BTSXlPREFpSUdobGFXZG9kRDBpTVRBaUlISjRQU0kxSWlCbWFXeHNQU0lqUmpVNVJUQkNJaTgrQ2p3dmMzWm5QZz09IiwgInNpemVzIjogIjE5MngxOTIgNTEyeDUxMiIsICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiLCAicHVycG9zZSI6ICJhbnkgbWFza2FibGUifV19" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzBCMTMxMCIvPgogIDxyZWN0IHg9IjI0IiB5PSIyNCIgd2lkdGg9IjQ2NCIgaGVpZ2h0PSI0NjQiIHJ4PSI5MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjU5RTBCIiBzdHJva2Utd2lkdGg9IjEwIi8+CiAgPHRleHQgeD0iMjU2IiB5PSIyMTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIxMTIiIGZpbGw9IiNGM0Y3RjUiPkFERjwvdGV4dD4KICA8dGV4dCB4PSIyNTYiIHk9IjMxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIiBmb250LXNpemU9IjY4IiBmaWxsPSIjMTBCOTgxIj5RTVM8L3RleHQ+CiAgPHJlY3QgeD0iMTE2IiB5PSIzNTYiIHdpZHRoPSIyODAiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjRjU5RTBCIi8+Cjwvc3ZnPg==" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzBCMTMxMCIvPgogIDxyZWN0IHg9IjI0IiB5PSIyNCIgd2lkdGg9IjQ2NCIgaGVpZ2h0PSI0NjQiIHJ4PSI5MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjU5RTBCIiBzdHJva2Utd2lkdGg9IjEwIi8+CiAgPHRleHQgeD0iMjU2IiB5PSIyMTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIxMTIiIGZpbGw9IiNGM0Y3RjUiPkFERjwvdGV4dD4KICA8dGV4dCB4PSIyNTYiIHk9IjMxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIiBmb250LXNpemU9IjY4IiBmaWxsPSIjMTBCOTgxIj5RTVM8L3RleHQ+CiAgPHJlY3QgeD0iMTE2IiB5PSIzNTYiIHdpZHRoPSIyODAiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjRjU5RTBCIi8+Cjwvc3ZnPg==" />
+</head>
+<body>
+
+  <!-- AUTHENTICATION VIEW -->
+  <div id="authView" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="brand-mark">
+          <div class="brand-logo-box" id="authLogoBox">
+            <div class="brand-logo-text">ADF<span>QMS</span></div>
+          </div>
+          <div>
+            <div class="brand-title" id="authCompanyName">ADF Foods Ltd.</div>
+            <div class="brand-subtitle" id="authPlantLabel">Quality Assurance &amp; Food Safety</div>
+          </div>
+        </div>
+        <p>Sign in to access quality modules and plant compliance operations.</p>
+      </div>
+
+      <div class="auth-body">
+        <div class="auth-tabs" id="authTabs">
+          <button type="button" class="auth-tab active" data-auth-tab="signin" onclick="switchAuthTab('signin')">Sign In</button>
+          <button type="button" class="auth-tab" data-auth-tab="signup" onclick="switchAuthTab('signup')">Sign Up</button>
+          <button type="button" class="auth-tab" data-auth-tab="admin-setup" id="adminSetupTab" onclick="switchAuthTab('admin-setup')">Admin Setup</button>
+        </div>
+
+        <div id="authAlert" class="alert-box hidden"></div>
+
+        <form id="signInForm" onsubmit="handleSignIn(event)">
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Work Email</label>
+            <input type="email" id="loginEmail" class="form-control" placeholder="name@adffoods.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required />
+          </div>
+          <div class="form-row-inline">
+            <label style="display:flex;align-items:center;gap:6px;color:var(--text-muted);cursor:pointer;">
+              <input type="checkbox" id="rememberSession" checked />
+              <span>Keep me signed in</span>
+            </label>
+            <button type="button" class="link-btn" onclick="openForgotPasswordModal()">Forgot password?</button>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+        </form>
+
+        <form id="signUpForm" class="hidden" onsubmit="handleSignUp(event)">
+          <div class="form-group">
+            <label class="form-label" for="signupName">Full Name</label>
+            <input type="text" id="signupName" class="form-control" placeholder="Enter full name" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="signupEmail">Work Email</label>
+            <input type="email" id="signupEmail" class="form-control" placeholder="name@adffoods.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="signupDept">Department</label>
+            <select id="signupDept" class="form-select">
+              <option value="Quality Assurance & Control">Quality Assurance &amp; Control</option>
+              <option value="Production & Processing">Production &amp; Processing</option>
+              <option value="Engineering & Calibration">Engineering &amp; Calibration</option>
+              <option value="Warehouse & Traceability">Warehouse &amp; Traceability</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="signupPassword">Password</label>
+            <input type="password" id="signupPassword" class="form-control" minlength="6" placeholder="Minimum 6 characters" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+        </form>
+
+        <form id="adminSetupForm" class="hidden" onsubmit="handleAdminSetup(event)">
+          <div class="alert-box alert-info">
+            One-time setup for the primary Quality Administrator account.
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="adminName">Administrator Name</label>
+            <input type="text" id="adminName" class="form-control" placeholder="Full name" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="adminEmail">Administrator Email</label>
+            <input type="email" id="adminEmail" class="form-control" placeholder="admin@adffoods.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="adminPassword">Password</label>
+            <input type="password" id="adminPassword" class="form-control" minlength="6" placeholder="Create password" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="adminPin">8-Digit Recovery PIN</label>
+            <div style="display:flex;gap:8px;">
+              <input type="text" id="adminPin" class="form-control" pattern="\d{8}" maxlength="8" placeholder="8-digit PIN" required />
+              <button type="button" class="btn btn-secondary btn-sm" onclick="generateRecoveryPin('adminPin')">Generate</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Complete Administrator Setup</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORGOT PASSWORD MODAL -->
+  <div id="forgotPasswordModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Reset Password</h3>
+        <button type="button" class="btn-ghost" onclick="closeForgotPasswordModal()">✕</button>
+      </div>
+      <form id="forgotPasswordForm" onsubmit="handleResetPassword(event)">
+        <div class="modal-body">
+          <div id="resetAlert" class="alert-box hidden"></div>
+          <div class="form-group">
+            <label class="form-label" for="resetEmail">Account Email</label>
+            <input type="email" id="resetEmail" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="resetPin">8-Digit Recovery PIN</label>
+            <input type="text" id="resetPin" class="form-control" pattern="\d{8}" maxlength="8" placeholder="Enter 8-digit PIN" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="resetNewPassword">New Password</label>
+            <input type="password" id="resetNewPassword" class="form-control" minlength="6" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeForgotPasswordModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Update Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD NEW MODULE MODAL -->
+  <div id="addModuleModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Add New Quality Module</h3>
+        <button type="button" class="btn-ghost" onclick="closeAddModuleModal()">✕</button>
+      </div>
+      <form id="addModuleForm" onsubmit="handleCreateModule(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="newModName">Module Name</label>
+            <input type="text" id="newModName" class="form-control" placeholder="e.g., Supplier Approval, CAPA, Sanitation" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="newModIcon">Icon</label>
+            <select id="newModIcon" class="form-select">
+              <option value="📦">📦 Packaging &amp; Suppliers</option>
+              <option value="🛠️">🛠️ CAPA &amp; Non-Conformance</option>
+              <option value="🧪">🧪 Lab &amp; Micro Testing</option>
+              <option value="🌡️">🌡️ Cold Chain &amp; Temp</option>
+              <option value="🚛">🚛 Dispatch &amp; Logistics</option>
+              <option value="📁">📁 General Quality Box</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="newModDesc">Short Description</label>
+            <input type="text" id="newModDesc" class="form-control" placeholder="What entries or records this module tracks" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeAddModuleModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Create Module Box</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION SHELL -->
+  <div id="appShell" class="hidden">
+    <header class="topbar">
+      <button type="button" class="topbar-brand-btn" onclick="goHomeModules()">
+        <div class="brand-mark">
+          <div class="brand-logo-box" id="topbarLogoBox">
+            <div class="brand-logo-text">ADF</div>
+          </div>
+          <div>
+            <div class="brand-title" id="topbarCompanyName">ADF Foods Ltd.</div>
+            <div class="brand-subtitle" id="topbarPlantSubtitle">Quality Assurance &amp; Food Safety</div>
+          </div>
+        </div>
+      </button>
+
+      <div class="topbar-right">
+        <button type="button" class="btn btn-secondary btn-sm" id="homeModulesBtn" onclick="goHomeModules()">
+          <span>⊞</span> <span>All Modules</span>
+        </button>
+
+        <div class="profile-menu-container" id="profileMenuContainer">
+          <button type="button" class="profile-trigger" onclick="toggleProfileDropdown(event)">
+            <div class="avatar-circle" id="headerAvatar">HK</div>
+            <div class="profile-identity">
+              <span class="profile-name" id="headerUserName">User</span>
+              <span class="profile-dept" id="headerUserDept">Quality Operations</span>
+            </div>
+            <span style="font-size:0.75rem;color:var(--text-muted);">▾</span>
+          </button>
+
+          <div id="profileDropdown" class="profile-dropdown hidden">
+            <div class="dropdown-header">
+              <strong id="dropdownUserName">User Name</strong>
+              <span id="dropdownUserEmail">user@adffoods.com</span>
+            </div>
+
+            <button type="button" class="dropdown-item" onclick="openSettingsPage('profile')">
+              <span>👤</span> <span>My Profile &amp; Security</span>
+            </button>
+
+            <button type="button" class="dropdown-item" onclick="triggerInstallApp()">
+              <span>📲</span> <span>Install App</span>
+            </button>
+
+            <div id="adminOnlyDropdownItems" class="hidden">
+              <button type="button" class="dropdown-item" onclick="openSettingsPage('user-access')">
+                <span>👥</span> <span>User Access &amp; Approvals</span>
+              </button>
+              <button type="button" class="dropdown-item" onclick="openSettingsPage('cloud-brand')">
+                <span>🎨</span> <span>Branding &amp; Cloud Sync</span>
+              </button>
+              <button type="button" class="dropdown-item" onclick="openSettingsPage('notifications')">
+                <span>🔔</span> <span>Notification Logs</span>
+              </button>
+            </div>
+
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item danger" onclick="handleLogout()">
+              <span>🚪</span> <span>Sign Out</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container" id="mainContainer"></main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'adf_qms_permanent_v1';
+    const DEFAULT_FIREBASE_URL = 'https://adf-foods-qms-default-rtdb.asia-southeast1.firebasedatabase.app';
+    const DEFAULT_LIVE_APP_URL = 'https://qms-portal-eight.vercel.app';
+
+    const DEFAULT_MODULES = [
+      {
+        id: 'formats-records',
+        name: 'Formats & Records',
+        icon: '📋',
+        description: 'Controlled quality formats, batch sheets, and daily inspection records.',
+        items: [
+          { code: 'ADF/QAC/FRM/01', title: 'Raw Material Receiving Check — Wheat Flour', meta: 'QAC', status: 'Approved', date: '2026-12-12' },
+          { code: 'ADF/QAC/FRM/02', title: 'Spiral Freezer Retention & Core Temp Log', meta: 'Production', status: 'Pending Review', date: '2026-12-13' }
+        ],
+        docs: [
+          {
+            id: 'DOC-DEFAULT-FRM-01',
+            companyTitle: 'ADF FOODS LIMITED, SURAT',
+            docName: 'Raw Material Receiving Check',
+            docNumber: 'ADF/QAC/FRM/01',
+            version: '1.0',
+            revisionDate: '10/12/2026',
+            bodyText: '1. Material Name:\n2. Supplier / CoA Ref:\n3. Vehicle & Hygiene Check:\n4. Moisture / Quality Result:\n5. Verified By:'
+          }
+        ]
+      },
+      {
+        id: 'sop-wi',
+        name: 'SOP & WI',
+        icon: '📘',
+        description: 'Standard Operating Procedures and Work Instructions for plant operations.',
+        items: [
+          { code: 'ADF/QAC/SOP/01', title: 'Metal & X-Ray Detection Verification', meta: 'Rev 03 • EN/HI/GU', status: 'Active', date: '2026-11-28' },
+          { code: 'ADF/QAC/WI/04', title: 'Allergen Changeover & Line Clearance WI', meta: 'Rev 02 • EN/GU', status: 'Active', date: '2026-12-04' }
+        ]
+      },
+      {
+        id: 'calibration',
+        name: 'Calibration',
+        icon: '⚖️',
+        description: 'Measuring equipment calibration schedules, due dates, and verification.',
+        items: [
+          { code: 'INS-SCL-02', title: 'Digital Platform Scale #02', meta: 'Due 2027-01-15', status: 'Calibrated', date: '2026-12-01' },
+          { code: 'INS-TMP-07', title: 'Infrared Core Thermometer #07', meta: 'Due 2026-12-22', status: 'Due Soon', date: '2026-12-10' }
+        ]
+      },
+      {
+        id: 'pest-control',
+        name: 'Pest Control',
+        icon: '🛡️',
+        description: 'Facility pest monitoring, bait stations, and hygiene inspection logs.',
+        items: [
+          { code: 'PST-001', title: 'Packaging & Dispatch Bay Inspection', meta: 'Certified Vendor', status: 'Compliant', date: '2026-12-11' }
+        ]
+      },
+      {
+        id: 'traceability',
+        name: 'Traceability & Recall',
+        icon: '🔍',
+        description: 'Forward and backward batch traceability and mock recall reconciliation.',
+        items: [
+          { code: 'BTH-2026-1210-A', title: 'Frozen Paratha Pack (400g) • RM-FLR-882', meta: '100% Reconciled', status: 'Verified', date: '2026-12-10' }
+        ]
+      }
+    ];
+
+    const DEFAULT_STATE = {
+      branding: {
+        companyName: 'ADF Foods Ltd.',
+        plantSubtitle: 'Quality Assurance & Food Safety',
+        primaryColor: '#10B981',
+        accentColor: '#F59E0B',
+        logoDataUrl: '',
+        firebaseUrl: DEFAULT_FIREBASE_URL,
+        liveAppUrl: DEFAULT_LIVE_APP_URL
+      },
+      users: [],
+      sessionUserId: null,
+      modules: structuredClone(DEFAULT_MODULES),
+      notifications: []
+    };
+
+    let state = loadState();
+    let currentView = 'home';
+    let selectedModuleId = null;
+    let openDotsModuleId = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        const mergedBranding = {
+          ...structuredClone(DEFAULT_STATE.branding),
+          ...(parsed.branding || {})
+        };
+        if (!mergedBranding.firebaseUrl) {
+          mergedBranding.firebaseUrl = DEFAULT_FIREBASE_URL;
+        }
+        if (!mergedBranding.liveAppUrl) {
+          mergedBranding.liveAppUrl = DEFAULT_LIVE_APP_URL;
+        }
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          branding: mergedBranding,
+          modules: Array.isArray(parsed.modules) && parsed.modules.length ? parsed.modules : structuredClone(DEFAULT_MODULES)
+        };
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState(syncCloud = true) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (syncCloud && state.branding.firebaseUrl) {
+        pushToFirebaseSilent();
+      }
+    }
+
+    async function pushToFirebaseSilent() {
+      const baseUrl = (state.branding.firebaseUrl || DEFAULT_FIREBASE_URL).trim().replace(/\/+$/, '');
+      if (!baseUrl) return;
+      try {
+        const payload = {
+          branding: {
+            companyName: state.branding.companyName,
+            plantSubtitle: state.branding.plantSubtitle,
+            primaryColor: state.branding.primaryColor,
+            accentColor: state.branding.accentColor,
+            logoDataUrl: state.branding.logoDataUrl,
+            liveAppUrl: state.branding.liveAppUrl
+          },
+          users: state.users,
+          modules: state.modules,
+          notifications: state.notifications,
+          lastSyncedAt: new Date().toISOString()
+        };
+        await fetch(`${baseUrl}/qms_portal_data.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {
+        // Silent fallback when offline
+      }
+    }
+
+    async function pullFromFirebase(manual = false) {
+      const baseUrl = (state.branding.firebaseUrl || DEFAULT_FIREBASE_URL).trim().replace(/\/+$/, '');
+      if (!baseUrl) {
+        if (manual) alert('Please enter a Firebase Realtime Database URL first.');
+        return false;
+      }
+      try {
+        const res = await fetch(`${baseUrl}/qms_portal_data.json`);
+        if (!res.ok) throw new Error('Network error');
+        const remote = await res.json();
+        if (remote && typeof remote === 'object') {
+          const remoteUsers = Array.isArray(remote.users) ? remote.users : [];
+          const remoteModules = Array.isArray(remote.modules) && remote.modules.length ? remote.modules : [];
+          const remoteNotifs = Array.isArray(remote.notifications) ? remote.notifications : [];
+
+          state = {
+            ...state,
+            users: remoteUsers.length ? remoteUsers : state.users,
+            modules: remoteModules.length ? remoteModules : state.modules,
+            notifications: remoteNotifs.length ? remoteNotifs : state.notifications,
+            branding: {
+              ...state.branding,
+              ...(remote.branding || {}),
+              firebaseUrl: state.branding.firebaseUrl || DEFAULT_FIREBASE_URL
+            }
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          applyBranding();
+          syncAuthTabsVisibility();
+          const currentUser = getCurrentUser();
+          if (currentUser) {
+            updateHeaderUser(currentUser);
+          }
+          if (manual) renderMainView();
+          return true;
+        }
+        return false;
+      } catch (e) {
+        if (manual) alert('Unable to reach cloud database right now. Local data remains saved.');
+        return false;
+      }
+    }
+
+    function getCurrentUser() {
+      if (!state.sessionUserId) return null;
+      return state.users.find(u => u.id === state.sessionUserId) || null;
+    }
+
+    function hasAdminAccount() {
+      return state.users.some(u => u.role === 'admin');
+    }
+
+    function isAdmin() {
+      const u = getCurrentUser();
+      return Boolean(u && u.role === 'admin');
+    }
+
+    function canAdd() {
+      const u = getCurrentUser();
+      return Boolean(u && ['admin', 'editor', 'add_only'].includes(u.accessLevel));
+    }
+
+    function canEdit() {
+      const u = getCurrentUser();
+      return Boolean(u && ['admin', 'editor'].includes(u.accessLevel));
+    }
+
+    function applyBranding() {
+      const { companyName, plantSubtitle, primaryColor, accentColor, logoDataUrl } = state.branding;
+      document.documentElement.style.setProperty('--primary', primaryColor || '#10B981');
+      document.documentElement.style.setProperty('--accent', accentColor || '#F59E0B');
+      document.title = `${companyName} — Quality Management System`;
+
+      const setLogo = (el, fallback) => {
+        if (!el) return;
+        if (logoDataUrl) {
+          el.innerHTML = `<img src="${logoDataUrl}" alt="${escapeHtml(companyName)} Logo" />`;
+        } else {
+          el.innerHTML = `<div class="brand-logo-text">${fallback}</div>`;
+        }
+      };
+
+      setLogo(document.getElementById('authLogoBox'), 'ADF<span>QMS</span>');
+      setLogo(document.getElementById('topbarLogoBox'), 'ADF');
+
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      setText('authCompanyName', companyName);
+      setText('authPlantLabel', plantSubtitle);
+      setText('topbarCompanyName', companyName);
+      setText('topbarPlantSubtitle', plantSubtitle);
+    }
+
+    function syncAuthTabsVisibility() {
+      const adminTab = document.getElementById('adminSetupTab');
+      if (!adminTab) return;
+      if (hasAdminAccount()) {
+        adminTab.classList.add('hidden');
+        const active = document.querySelector('.auth-tab.active');
+        if (active && active.dataset.authTab === 'admin-setup') {
+          switchAuthTab('signin');
+        }
+      } else {
+        adminTab.classList.remove('hidden');
+      }
+    }
+
+    function switchAuthTab(tab) {
+      if (tab === 'admin-setup' && hasAdminAccount()) tab = 'signin';
+      document.querySelectorAll('.auth-tab').forEach(b => b.classList.toggle('active', b.dataset.authTab === tab));
+      document.getElementById('signInForm').classList.toggle('hidden', tab !== 'signin');
+      document.getElementById('signUpForm').classList.toggle('hidden', tab !== 'signup');
+      document.getElementById('adminSetupForm').classList.toggle('hidden', tab !== 'admin-setup');
+      hideAuthAlert();
+    }
+
+    function showAuthAlert(msg, type = 'error') {
+      const box = document.getElementById('authAlert');
+      box.textContent = msg;
+      box.className = `alert-box alert-${type}`;
+      box.classList.remove('hidden');
+    }
+
+    function hideAuthAlert() {
+      document.getElementById('authAlert').classList.add('hidden');
+    }
+
+    function generateRecoveryPin(inputId) {
+      const pin = String(Math.floor(10000000 + Math.random() * 90000000));
+      const el = document.getElementById(inputId);
+      if (el) el.value = pin;
+    }
+
+    function handleAdminSetup(e) {
+      e.preventDefault();
+      if (hasAdminAccount()) {
+        showAuthAlert('Administrator account already exists. Please sign in.');
+        syncAuthTabsVisibility();
+        return;
+      }
+      const name = document.getElementById('adminName').value.trim();
+      const email = document.getElementById('adminEmail').value.trim().toLowerCase();
+      const password = document.getElementById('adminPassword').value;
+      const pin = document.getElementById('adminPin').value.trim();
+
+      if (!/^\d{8}$/.test(pin)) {
+        showAuthAlert('8-digit PIN must contain exactly 8 digits.');
+        return;
+      }
+
+      const adminUser = {
+        id: 'USR-' + Date.now(),
+        name,
+        email,
+        password,
+        pin,
+        department: 'Quality Assurance & Control',
+        role: 'admin',
+        accessLevel: 'admin',
+        status: 'active',
+        createdAt: new Date().toISOString().slice(0, 10)
+      };
+
+      state.users.push(adminUser);
+      state.sessionUserId = adminUser.id;
+      state.notifications.unshift({
+        id: 'NTF-' + Date.now(),
+        title: 'Administrator Account Created',
+        detail: `${name} (${email}) set up as administrator.`,
+        time: new Date().toLocaleString()
+      });
+      saveState();
+      enterApp();
+    }
+
+    function handleSignUp(e) {
+      e.preventDefault();
+      const name = document.getElementById('signupName').value.trim();
+      const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+      const department = document.getElementById('signupDept').value;
+      const password = document.getElementById('signupPassword').value;
+
+      if (state.users.some(u => u.email === email)) {
+        showAuthAlert('An account with this email already exists.');
+        return;
+      }
+
+      state.users.push({
+        id: 'USR-' + Date.now(),
+        name,
+        email,
+        password,
+        pin: '',
+        department,
+        role: 'user',
+        accessLevel: 'view_only',
+        status: 'pending',
+        createdAt: new Date().toISOString().slice(0, 10)
+      });
+
+      state.notifications.unshift({
+        id: 'NTF-' + Date.now(),
+        title: 'New User Account Created',
+        detail: `${name} (${department}) registered with ${email}.`,
+        time: new Date().toLocaleString()
+      });
+
+      saveState();
+      document.getElementById('signUpForm').reset();
+      showAuthAlert('Account created. Administrator approval is required before signing in.', 'success');
+      switchAuthTab('signin');
+      document.getElementById('loginEmail').value = email;
+    }
+
+    function handleSignIn(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+      const user = state.users.find(u => u.email === email && u.password === password);
+
+      if (!user) {
+        showAuthAlert('Invalid email or password.');
+        return;
+      }
+      if (user.status !== 'active') {
+        showAuthAlert('Your account is pending approval from Quality Administration.', 'info');
+        return;
+      }
+
+      state.sessionUserId = user.id;
+      saveState(false);
+      enterApp();
+    }
+
+    function openForgotPasswordModal() {
+      document.getElementById('resetEmail').value = document.getElementById('loginEmail').value.trim();
+      document.getElementById('resetPin').value = '';
+      document.getElementById('resetNewPassword').value = '';
+      document.getElementById('resetAlert').classList.add('hidden');
+      document.getElementById('forgotPasswordModal').classList.remove('hidden');
+    }
+
+    function closeForgotPasswordModal() {
+      document.getElementById('forgotPasswordModal').classList.add('hidden');
+    }
+
+    function handleResetPassword(e) {
+      e.preventDefault();
+      const email = document.getElementById('resetEmail').value.trim().toLowerCase();
+      const pin = document.getElementById('resetPin').value.trim();
+      const newPassword = document.getElementById('resetNewPassword').value;
+      const alertBox = document.getElementById('resetAlert');
+
+      const user = state.users.find(u => u.email === email);
+      if (!user || !user.pin || user.pin !== pin) {
+        alertBox.textContent = 'Email or 8-digit recovery PIN is incorrect.';
+        alertBox.className = 'alert-box alert-error';
+        alertBox.classList.remove('hidden');
+        return;
+      }
+
+      user.password = newPassword;
+      saveState();
+      alertBox.textContent = 'Password reset complete. You can now sign in.';
+      alertBox.className = 'alert-box alert-success';
+      alertBox.classList.remove('hidden');
+
+      setTimeout(() => {
+        closeForgotPasswordModal();
+        switchAuthTab('signin');
+        document.getElementById('loginEmail').value = email;
+      }, 850);
+    }
+
+    let deferredInstallPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        const swCode = `
+          const CACHE_NAME = 'adf-qms-pwa-v1';
+          self.addEventListener('install', (event) => {
+            self.skipWaiting();
+          });
+          self.addEventListener('activate', (event) => {
+            event.waitUntil(self.clients.claim());
+          });
+          self.addEventListener('fetch', (event) => {
+            if (event.request.method !== 'GET') return;
+            event.respondWith(
+              caches.match(event.request).then((cached) => {
+                return cached || fetch(event.request).then((resp) => {
+                  const copy = resp.clone();
+                  caches.open(CACHE_NAME).then((c) => c.put(event.request, copy)).catch(() => {});
+                  return resp;
+                }).catch(() => cached);
+              })
+            );
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      });
+    }
+
+    async function triggerInstallApp() {
+      closeProfileDropdown();
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone) {
+        alert('ADF QMS is already installed and running as a standalone app.');
+        return;
+      }
+
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        return;
+      }
+
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+      if (isIOS) {
+        alert('iPhone/iPad par install karne ke liye Safari ke Share icon (↑) par tap karein aur "Add to Home Screen" chunein.');
+        return;
+      }
+
+      alert('App install karne ke liye browser ke top-right menu (⋮) mein "Install app" ya "Add to Home screen" par tap karein.');
+    }
+
+    function handleLogout() {
+      state.sessionUserId = null;
+      saveState(false);
+      closeProfileDropdown();
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('authView').classList.remove('hidden');
+      syncAuthTabsVisibility();
+      switchAuthTab('signin');
+    }
+
+    function enterApp() {
+      const user = getCurrentUser();
+      if (!user) return;
+      document.getElementById('authView').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      applyBranding();
+      updateHeaderUser(user);
+      goHomeModules();
+
+      if (state.branding.firebaseUrl) {
+        pullFromFirebase(true);
+      }
+    }
+
+    function updateHeaderUser(user) {
+      const initials = (user.name || 'U')
+        .split(' ')
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(p => p[0].toUpperCase())
+        .join('');
+
+      document.getElementById('headerAvatar').textContent = initials || 'U';
+      document.getElementById('headerUserName').textContent = user.name;
+      document.getElementById('headerUserDept').textContent = user.department || 'Quality Operations';
+      document.getElementById('dropdownUserName').textContent = user.name;
+      document.getElementById('dropdownUserEmail').textContent = user.email;
+
+      const adminItems = document.getElementById('adminOnlyDropdownItems');
+      if (user.role === 'admin') {
+        adminItems.classList.remove('hidden');
+      } else {
+        adminItems.classList.add('hidden');
+      }
+    }
+
+    function toggleProfileDropdown(e) {
+      e.stopPropagation();
+      openDotsModuleId = null;
+      document.getElementById('profileDropdown').classList.toggle('hidden');
+      if (currentView === 'home') renderMainView();
+    }
+
+    function closeProfileDropdown() {
+      const dd = document.getElementById('profileDropdown');
+      if (dd) dd.classList.add('hidden');
+    }
+
+    function toggleModuleDots(e, moduleId) {
+      e.stopPropagation();
+      closeProfileDropdown();
+      openDotsModuleId = openDotsModuleId === moduleId ? null : moduleId;
+      renderMainView();
+    }
+
+    document.addEventListener('click', () => {
+      closeProfileDropdown();
+      if (openDotsModuleId !== null) {
+        openDotsModuleId = null;
+        if (currentView === 'home') renderMainView();
+      }
+    });
+
+    function goHomeModules() {
+      currentView = 'home';
+      selectedModuleId = null;
+      openDotsModuleId = null;
+      renderMainView();
+    }
+
+    function openModuleDetail(moduleId) {
+      openDotsModuleId = null;
+      currentView = 'module';
+      selectedModuleId = moduleId;
+      renderMainView();
+    }
+
+    function openSettingsPage(key) {
+      closeProfileDropdown();
+      openDotsModuleId = null;
+      if (key !== 'profile' && !isAdmin()) {
+        goHomeModules();
+        return;
+      }
+      currentView = 'settings:' + key;
+      renderMainView();
+    }
+
+    function openAddModuleModal() {
+      if (!canAdd()) return;
+      document.getElementById('addModuleForm').reset();
+      document.getElementById('addModuleModal').classList.remove('hidden');
+    }
+
+    function closeAddModuleModal() {
+      document.getElementById('addModuleModal').classList.add('hidden');
+    }
+
+    function handleCreateModule(e) {
+      e.preventDefault();
+      if (!canAdd()) return;
+      const name = document.getElementById('newModName').value.trim();
+      const icon = document.getElementById('newModIcon').value;
+      const description = document.getElementById('newModDesc').value.trim();
+
+      const slug = name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '') || ('mod-' + Date.now());
+
+      const uniqueId = state.modules.some(m => m.id === slug) ? `${slug}-${Date.now().toString().slice(-4)}` : slug;
+
+      state.modules.push({
+        id: uniqueId,
+        name,
+        icon,
+        description,
+        items: []
+      });
+
+      saveState();
+      closeAddModuleModal();
+      renderMainView();
+    }
+
+    function editModuleDetails(moduleId) {
+      openDotsModuleId = null;
+      if (!canEdit()) return;
+      const mod = state.modules.find(m => m.id === moduleId);
+      if (!mod) return;
+
+      const nextName = prompt('Module Name:', mod.name);
+      if (nextName === null || !nextName.trim()) return;
+      const nextDesc = prompt('Module Description:', mod.description || '');
+      if (nextDesc === null) return;
+
+      mod.name = nextName.trim();
+      mod.description = nextDesc.trim();
+      saveState();
+      renderMainView();
+    }
+
+    function deleteModuleBox(moduleId) {
+      openDotsModuleId = null;
+      if (!canEdit()) return;
+      const idx = state.modules.findIndex(m => m.id === moduleId);
+      if (idx === -1) return;
+      const modName = state.modules[idx].name;
+      if (!confirm(`Delete "${modName}" module and its entries?`)) return;
+
+      state.modules.splice(idx, 1);
+      if (selectedModuleId === moduleId) {
+        currentView = 'home';
+        selectedModuleId = null;
+      }
+      saveState();
+      renderMainView();
+    }
+
+    function downloadModuleFile(moduleId) {
+      openDotsModuleId = null;
+      const mod = state.modules.find(m => m.id === moduleId);
+      if (!mod) return;
+
+      const exportPackage = {
+        exportedAt: new Date().toISOString(),
+        company: state.branding.companyName,
+        module: mod
+      };
+
+      const blob = new Blob([JSON.stringify(exportPackage, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${mod.id}-module.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      if (currentView === 'home') renderMainView();
+    }
+
+    function triggerModuleFileUpdate(moduleId) {
+      openDotsModuleId = null;
+      if (!canEdit()) return;
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = '.json,application/json';
+      input.onchange = function (event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          try {
+            const parsed = JSON.parse(e.target.result);
+            const incomingModule = parsed.module && typeof parsed.module === 'object' ? parsed.module : parsed;
+            const idx = state.modules.findIndex(m => m.id === moduleId);
+            if (idx === -1) return;
+
+            state.modules[idx] = {
+              ...state.modules[idx],
+              name: incomingModule.name || state.modules[idx].name,
+              icon: incomingModule.icon || state.modules[idx].icon,
+              description: incomingModule.description || state.modules[idx].description,
+              items: Array.isArray(incomingModule.items) ? incomingModule.items : state.modules[idx].items
+            };
+
+            saveState();
+            renderMainView();
+            alert(`${state.modules[idx].name} module updated from file.`);
+          } catch (err) {
+            alert('Invalid module file format. Please select a valid module JSON file.');
+          }
+        };
+        reader.readAsText(file);
+      };
+      input.click();
+    }
+
+    function renderModuleThreeDotsMenu(moduleId) {
+      const isOpen = openDotsModuleId === moduleId;
+      return `
+        <div onclick="event.stopPropagation()">
+          <button type="button" class="dots-btn" aria-label="Module options" onclick="toggleModuleDots(event, '${moduleId}')">⋮</button>
+          ${isOpen ? `
+            <div class="dots-menu">
+              <button type="button" class="dots-menu-item" onclick="openDocBuilder('${moduleId}')">
+                <span>📄</span> <span>Prepare A4 Doc</span>
+              </button>
+              <button type="button" class="dots-menu-item" onclick="downloadModuleFile('${moduleId}')">
+                <span>⬇</span> <span>Download</span>
+              </button>
+              ${canEdit() ? `
+                <button type="button" class="dots-menu-item" onclick="triggerModuleFileUpdate('${moduleId}')">
+                  <span>⬆</span> <span>Upload / Update</span>
+                </button>
+                <button type="button" class="dots-menu-item" onclick="editModuleDetails('${moduleId}')">
+                  <span>✎</span> <span>Edit Module</span>
+                </button>
+                <button type="button" class="dots-menu-item danger" onclick="deleteModuleBox('${moduleId}')">
+                  <span>🗑</span> <span>Delete Module</span>
+                </button>
+              ` : ''}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function addModuleItem(moduleId) {
+      if (!canAdd()) return;
+      const mod = state.modules.find(m => m.id === moduleId);
+      if (!mod) return;
+
+      const title = prompt(`New entry title for ${mod.name}:`);
+      if (!title || !title.trim()) return;
+      const code = prompt('Reference / Document / Batch ID:', `${mod.id.slice(0, 3).toUpperCase()}-${String(mod.items.length + 1).padStart(2, '0')}`) || 'REF-01';
+      const meta = prompt('Details / Department / Spec:', 'QAC') || 'QAC';
+      const status = prompt('Status:', 'Active') || 'Active';
+
+      mod.items.unshift({
+        code: code.trim(),
+        title: title.trim(),
+        meta: meta.trim(),
+        status: status.trim(),
+        date: new Date().toISOString().slice(0, 10)
+      });
+
+      saveState();
+      renderMainView();
+    }
+
+    function editModuleItem(moduleId, index) {
+      if (!canEdit()) return;
+      const mod = state.modules.find(m => m.id === moduleId);
+      if (!mod || !mod.items[index]) return;
+
+      const current = mod.items[index];
+      const nextTitle = prompt('Update entry title:', current.title);
+      if (nextTitle === null || !nextTitle.trim()) return;
+      const nextStatus = prompt('Update status:', current.status);
+      if (nextStatus === null || !nextStatus.trim()) return;
+
+      current.title = nextTitle.trim();
+      current.status = nextStatus.trim();
+      current.date = new Date().toISOString().slice(0, 10);
+
+      saveState();
+      renderMainView();
+    }
+
+    function deleteModuleItem(moduleId, index) {
+      if (!canEdit()) return;
+      const mod = state.modules.find(m => m.id === moduleId);
+      if (!mod || !mod.items[index]) return;
+      if (!confirm('Delete this entry?')) return;
+
+      mod.items.splice(index, 1);
+      saveState();
+      renderMainView();
+    }
+
+
+    let activeDocId = null;
+
+    function ensureModuleDocs(mod) {
+      if (!Array.isArray(mod.docs)) {
+        mod.docs = [];
+      }
+      return mod.docs;
+    }
+
+    function openDocBuilder(moduleId, docId = null) {
+      openDotsModuleId = null;
+      const mod = state.modules.find(m => m.id === moduleId);
+      if (!mod) return;
+      ensureModuleDocs(mod);
+
+      if (docId) {
+        activeDocId = docId;
+      } else if (mod.docs.length > 0) {
+        activeDocId = mod.docs[0].id;
+      } else {
+        const created = createBlankDocObject(mod);
+        mod.docs.unshift(created);
+        activeDocId = created.id;
+        saveState();
+      }
+
+      currentView = 'doc-builder';
+      selectedModuleId = moduleId;
+      renderMainView();
+    }
+
+    function createBlankDocObject(mod) {
+      const nextNum = String((mod.docs ? mod.docs.length : 0) + 1).padStart(2, '0');
+      const codePrefix = (mod.id || 'DOC').toUpperCase().replace(/[^A-Z0-9]+/g, '').slice(0, 4) || 'DOC';
+      return {
+        id: 'DOC-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        companyTitle: `${(state.branding.companyName || 'ADF FOODS LIMITED').toUpperCase()}, SURAT`,
+        docName: `${mod.name} Document`,
+        docNumber: `ADF/QAC/${codePrefix}/${nextNum}`,
+        version: '1.0',
+        revisionDate: new Date().toLocaleDateString('en-GB'),
+        bodyText: 'Write or paste your document content here. You can edit any field on the left or type directly on this A4 sheet.',
+        updatedAt: new Date().toISOString().slice(0, 10)
+      };
+    }
+
+    function createNewDocInModule(moduleId) {
+      if (!canAdd()) return;
+      const mod = state.modules.find(m => m.id === moduleId);
+      if (!mod) return;
+      ensureModuleDocs(mod);
+      const newDoc = createBlankDocObject(mod);
+      mod.docs.unshift(newDoc);
+      activeDocId = newDoc.id;
+      saveState();
+      renderMainView();
+    }
+
+    function selectActiveDoc(moduleId, docId) {
+      activeDocId = docId;
+      selectedModuleId = moduleId;
+      currentView = 'doc-builder';
+      renderMainView();
+    }
+
+    function syncDocFromInputs(moduleId, docId) {
+      const mod = state.modules.find(m => m.id === moduleId);
+      if (!mod) return;
+      const docs = ensureModuleDocs(mod);
+      const doc = docs.find(d => d.id === docId);
+      if (!doc) return;
+
+      const companyEl = document.getElementById('docCompanyInput');
+      const nameEl = document.getElementById('docNameInput');
+      const numEl = document.getElementById('docNumberInput');
+      const verEl = document.getElementById('docVersionInput');
+      const revEl = document.getElementById('docRevDateInput');
+      const bodyEl = document.getElementById('a4BodyEditable');
+
+      if (companyEl) doc.companyTitle = companyEl.value;
+      if (nameEl) doc.docName = nameEl.value;
+      if (numEl) doc.docNumber = numEl.value;
+      if (verEl) doc.version = verEl.value;
+      if (revEl) doc.revisionDate = revEl.value;
+      if (bodyEl) doc.bodyText = bodyEl.innerText;
+      doc.updatedAt = new Date().toISOString().slice(0, 10);
+
+      // Update live header cells immediately without losing cursor focus
+      const liveCompany = document.getElementById('liveHdrCompany');
+      const liveName = document.getElementById('liveHdrName');
+      const liveNum = document.getElementById('liveHdrNum');
+      const liveVer = document.getElementById('liveHdrVer');
+      const liveRev = document.getElementById('liveHdrRev');
+
+      if (liveCompany) liveCompany.textContent = doc.companyTitle;
+      if (liveName) liveName.textContent = doc.docName;
+      if (liveNum) liveNum.textContent = doc.docNumber;
+      if (liveVer) liveVer.textContent = doc.version;
+      if (liveRev) liveRev.textContent = doc.revisionDate;
+
+      saveState();
+    }
+
+    function triggerDocFileUpload(moduleId) {
+      if (!canAdd()) return;
+      const mod = state.modules.find(m => m.id === moduleId);
+      if (!mod) return;
+      ensureModuleDocs(mod);
+
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = '.txt,.md,.html,.json,.csv';
+      input.onchange = function (event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const rawContent = String(e.target.result || '');
+          let extractedBody = rawContent;
+          let extractedName = file.name.replace(/\.[^/.]+$/, '');
+          let extractedNumber = null;
+          let extractedVersion = null;
+          let extractedDate = null;
+
+          if (file.name.toLowerCase().endsWith('.json')) {
+            try {
+              const parsed = JSON.parse(rawContent);
+              const target = parsed.doc || parsed;
+              if (target.docName) extractedName = target.docName;
+              if (target.docNumber) extractedNumber = target.docNumber;
+              if (target.version) extractedVersion = target.version;
+              if (target.revisionDate) extractedDate = target.revisionDate;
+              if (typeof target.bodyText === 'string') extractedBody = target.bodyText;
+            } catch (_) {}
+          } else if (file.name.toLowerCase().endsWith('.html')) {
+            const temp = document.createElement('div');
+            temp.innerHTML = rawContent;
+            extractedBody = temp.innerText || temp.textContent || rawContent;
+          }
+
+          const newDoc = createBlankDocObject(mod);
+          newDoc.docName = extractedName || newDoc.docName;
+          if (extractedNumber) newDoc.docNumber = extractedNumber;
+          if (extractedVersion) newDoc.version = extractedVersion;
+          if (extractedDate) newDoc.revisionDate = extractedDate;
+          newDoc.bodyText = extractedBody;
+
+          mod.docs.unshift(newDoc);
+          activeDocId = newDoc.id;
+          currentView = 'doc-builder';
+          selectedModuleId = moduleId;
+          saveState();
+          renderMainView();
+        };
+        reader.readAsText(file);
+      };
+      input.click();
+    }
+
+    function exportDocAsHtmlFile(moduleId, docId) {
+      const mod = state.modules.find(m => m.id === moduleId);
+      if (!mod) return;
+      const doc = ensureModuleDocs(mod).find(d => d.id === docId);
+      if (!doc) return;
+
+      const logoHtml = state.branding.logoDataUrl
+        ? `<div style="width:110px;height:60px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="${state.branding.logoDataUrl}" alt="Logo" style="width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;display:block;" /></div>`
+        : `<div style="font-weight:800;font-size:17px;line-height:1.15;color:#B91C1C;">ADF<br><span style="font-size:9px;color:#15803D;">FOODS LTD</span></div>`;
+
+      const standaloneA4Html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>${escapeHtml(doc.docName)} — ${escapeHtml(doc.docNumber)}</title>
+<style>
+  @page { size: A4 portrait; margin: 14mm; }
+  body { font-family: Arial, sans-serif; color: #111827; margin: 0; padding: 16px; }
+  .a4-wrap { width: 100%; max-width: 210mm; margin: 0 auto; }
+  table.hdr { width: 100%; border-collapse: collapse; border: 1.5px solid #1F2937; margin-bottom: 16px; font-size: 12px; }
+  table.hdr td { border: 1px solid #374151; padding: 6px 10px; }
+  .logo-td { width: 150px; text-align: center; }
+  .lbl-td { font-weight: 700; background: #F9FAFB; width: 125px; }
+  .body-box { white-space: pre-wrap; font-size: 13px; line-height: 1.6; padding: 6px 2px; }
+</style>
+</head>
+<body>
+<div class="a4-wrap">
+  ${doc.hideHeader ? '' : `<table class="hdr">
+    <tr>
+      <td class="logo-td" rowspan="4">${logoHtml}</td>
+      <td colspan="4" style="font-weight:800;font-size:13px;">${escapeHtml(doc.companyTitle)}</td>
+    </tr>
+    <tr>
+      <td class="lbl-td">Document Name</td>
+      <td colspan="3">${escapeHtml(doc.docName)}</td>
+    </tr>
+    <tr>
+      <td class="lbl-td">Document Number</td>
+      <td>${escapeHtml(doc.docNumber)}</td>
+      <td class="lbl-td">Version</td>
+      <td>${escapeHtml(doc.version)}</td>
+    </tr>
+    <tr>
+      <td class="lbl-td">Date of Revision</td>
+      <td colspan="3">${escapeHtml(doc.revisionDate)}</td>
+    </tr>
+  </table>`}
+  <div class="body-box">${escapeHtml(doc.bodyText)}</div>
+</div>
+</body>
+</html>`;
+
+      const blob = new Blob([standaloneA4Html], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${(doc.docNumber || 'document').replace(/[^a-zA-Z0-9_-]+/g, '_')}_A4.html`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function renderA4HeaderTable(doc) {
+      const logoMarkup = state.branding.logoDataUrl
+        ? `<div class="adf-logo-frame"><img src="${state.branding.logoDataUrl}" alt="${escapeHtml(state.branding.companyName)} Logo" /></div>`
+        : `<div class="adf-logo-frame" style="font-weight:800;font-size:16px;line-height:1.15;color:#B91C1C;">ADF<br><span style="font-size:9px;color:#15803D;">FOODS LTD</span></div>`;
+
+      return `
+        <table class="adf-doc-header" aria-label="Document Control Header">
+          <tr>
+            <td class="adf-logo-cell" rowspan="4">${logoMarkup}</td>
+            <td colspan="4" class="adf-company-banner" id="liveHdrCompany">${escapeHtml(doc.companyTitle || 'ADF FOODS LTD., SURAT')}</td>
+          </tr>
+          <tr>
+            <td class="adf-hdr-label">Document Name</td>
+            <td colspan="3" class="adf-hdr-val" id="liveHdrName">${escapeHtml(doc.docName || '')}</td>
+          </tr>
+          <tr>
+            <td class="adf-hdr-label">Document Number</td>
+            <td class="adf-hdr-val" id="liveHdrNum">${escapeHtml(doc.docNumber || '')}</td>
+            <td class="adf-hdr-label">Version</td>
+            <td class="adf-hdr-val" id="liveHdrVer">${escapeHtml(doc.version || '1.0')}</td>
+          </tr>
+          <tr>
+            <td class="adf-hdr-label">Date of Revision</td>
+            <td colspan="3" class="adf-hdr-val" id="liveHdrRev">${escapeHtml(doc.revisionDate || '')}</td>
+          </tr>
+        </table>
+      `;
+    }
+
+
+    let selectedTableId = null;
+    let selectedCellCoords = []; // array of { r, c }
+
+    function ensureDocTables(doc) {
+      if (!Array.isArray(doc.tables)) {
+        doc.tables = [];
+      }
+      doc.tables.forEach((tbl, tIdx) => {
+        if (!tbl.id) tbl.id = 'TBL-' + tIdx + '-' + Date.now();
+        if (!Array.isArray(tbl.rows)) tbl.rows = [];
+        tbl.rows.forEach((row, rIdx) => {
+          if (!Array.isArray(row)) return;
+          row.forEach((cell, cIdx) => {
+            if (typeof cell === 'string') {
+              row[cIdx] = {
+                id: 'C-' + rIdx + '-' + cIdx,
+                text: cell,
+                rowspan: 1,
+                colspan: 1,
+                hidden: false,
+                isHeader: rIdx === 0
+              };
+            } else if (cell && typeof cell === 'object') {
+              cell.rowspan = cell.rowspan || 1;
+              cell.colspan = cell.colspan || 1;
+              cell.hidden = Boolean(cell.hidden);
+              cell.text = cell.text || '';
+            }
+          });
+        });
+      });
+      return doc.tables;
+    }
+
+    function addTableToDoc(moduleId, docId) {
+      if (!canEdit()) return;
+      const mod = state.modules.find(m => m.id === moduleId);
+      if (!mod) return;
+      const doc = ensureModuleDocs(mod).find(d => d.id === docId);
+      if (!doc) return;
+      const tables = ensureDocTables(doc);
+
+      const newTbl = {
+        id: 'TBL-' + Date.now(),
+        rows: [
+          [
+            { text: 'Sr. No.', rowspan: 1, colspan: 1, hidden: false, isHeader: true },
+            { text: 'Parameter / Item', rowspan: 1, colspan: 1, hidden: false, isHeader: true },
+            { text: 'Specification', rowspan: 1, colspan: 1, hidden: false, isHeader: true },
+            { text: 'Observation / Remarks', rowspan: 1, colspan: 1, hidden: false, isHeader: true }
+          ],
+          [
+            { text: '1', rowspan: 1, colspan: 1, hidden: false, isHeader: false },
+            { text: '', rowspan: 1, colspan: 1, hidden: false, isHeader: false },
+            { text: '', rowspan: 1, colspan: 1, hidden: false, isHeader: false },
+            { text: '', rowspan: 1, colspan: 1, hidden: false, isHeader: false }
+          ],
+          [
+            { text: '2', rowspan: 1, colspan: 1, hidden: false, isHeader: false },
+            { text: '', rowspan: 1, colspan: 1, hidden: false, isHeader: false },
+            { text: '', rowspan: 1, colspan: 1, hidden: false, isHeader: false },
+            { text: '', rowspan: 1, colspan: 1, hidden: false, isHeader: false }
+          ]
+        ]
+      };
+
+      tables.push(newTbl);
+      selectedTableId = newTbl.id;
+      selectedCellCoords = [{ r: 1, c: 1 }];
+      saveState();
+      renderMainView();
+    }
+
+    function deleteTableFromDoc(moduleId, docId, tableId) {
+      if (!canEdit()) return;
+      const mod = state.modules.find(m => m.id === moduleId);
+      if (!mod) return;
+      const doc = ensureModuleDocs(mod).find(d => d.id === docId);
+      if (!doc) return;
+      if (!confirm('Remove this table from the document?')) return;
+      doc.tables = ensureDocTables(doc).filter(t => t.id !== tableId);
+      if (selectedTableId === tableId) {
+        selectedTableId = null;
+        selectedCellCoords = [];
+      }
+      saveState();
+      renderMainView();
+    }
+
+    function selectTableCell(event, tableId, r, c) {
+      if (event) event.stopPropagation();
+      if (selectedTableId !== tableId) {
+        selectedTableId = tableId;
+        selectedCellCoords = [{ r, c }];
+      } else if (event && (event.shiftKey || event.ctrlKey || event.metaKey)) {
+        const exists = selectedCellCoords.some(pt => pt.r === r && pt.c === c);
+        if (exists && selectedCellCoords.length > 1) {
+          selectedCellCoords = selectedCellCoords.filter(pt => !(pt.r === r && pt.c === c));
+        } else if (!exists) {
+          selectedCellCoords.push({ r, c });
+        }
+      } else {
+        selectedCellCoords = [{ r, c }];
+      }
+      highlightSelectedCells(tableId);
+    }
+
+    function highlightSelectedCells(tableId) {
+      document.querySelectorAll('.a4-cell-selected').forEach(el => el.classList.remove('a4-cell-selected'));
+      if (!tableId) return;
+      selectedCellCoords.forEach(pt => {
+        const el = document.querySelector(`[data-tbl="${tableId}"][data-r="${pt.r}"][data-c="${pt.c}"]`);
+        if (el) el.classList.add('a4-cell-selected');
+      });
+    }
+
+    function updateTableCellText(moduleId, docId, tableId, r, c, el) {
+      const mod = state.modules.find(m => m.id === moduleId);
+      if (!mod) return;
+      const doc = ensureModuleDocs(mod).find(d => d.id === docId);
+      if (!doc) return;
+      const tbl = ensureDocTables(doc).find(t => t.id === tableId);
+      if (!tbl || !tbl.rows[r] || !tbl.rows[r][c]) return;
+      tbl.rows[r][c].text = el.innerText;
+      doc.updatedAt = new Date().toISOString().slice(0, 10);
+      saveState();
+    }
+
+    function addTableRow(moduleId, docId, tableId) {
+      if (!canEdit()) return;
+      const mod = state.modules.find(m => m.id === moduleId);
+      if (!mod) return;
+      const doc = ensureModuleDocs(mod).find(d => d.id === docId);
+      if (!doc) return;
+      const tbl = ensureDocTables(doc).find(t => t.id === tableId);
+      if (!tbl) return;
+
+      const colCount = tbl.rows[0] ? tbl.rows[0].length : 3;
+      const activePt = (selectedTableId === tableId && selectedCellCoords.length) ? selectedCellCoords[selectedCellCoords.length - 1] : null;
+      const insertIdx = activePt ? Math.min(activePt.r + 1, tbl.rows.length) : tbl.rows.length;
+
+      const newRow = [];
+      for (let c = 0; c < colCount; c++) {
+        newRow.push({
+          text: c === 0 ? String(tbl.rows.length) : '',
+          rowspan: 1,
+          colspan: 1,
+          hidden: false,
+          isHeader: false
+        });
+      }
+      tbl.rows.splice(insertIdx, 0, newRow);
+      selectedTableId = tableId;
+      selectedCellCoords = [{ r: insertIdx, c: 0 }];
+      saveState();
+      renderMainView();
+    }
+
+    function deleteTableRow(moduleId, docId, tableId) {
+      if (!canEdit()) return;
+      const mod = state.modules.find(m => m.id === moduleId);
+      if (!mod) return;
+      const doc = ensureModuleDocs(mod).find(d => d.id === docId);
+      if (!doc) return;
+      const tbl = ensureDocTables(doc).find(t => t.id === tableId);
+      if (!tbl || tbl.rows.length <= 1) return;
+
+      const activePt = (selectedTableId === tableId && selectedCellCoords.length) ? selectedCellCoords[selectedCellCoords.length - 1] : null;
+      const delIdx = activePt ? activePt.r : tbl.rows.length - 1;
+      tbl.rows.splice(delIdx, 1);
+      selectedTableId = tableId;
+      selectedCellCoords = [{ r: Math.max(0, Math.min(delIdx, tbl.rows.length - 1)), c: 0 }];
+      saveState();
+      renderMainView();
+    }
+
+    function addTableColumn(moduleId, docId, tableId) {
+      if (!canEdit()) return;
+      const mod = state.modules.find(m => m.id === moduleId);
+      if (!mod) return;
+      const doc = ensureModuleDocs(mod).find(d => d.id === docId);
+      if (!doc) return;
+      const tbl = ensureDocTables(doc).find(t => t.id === tableId);
+      if (!tbl) return;
+
+      const colCount = tbl.rows[0] ? tbl.rows[0].length : 0;
+      const activePt = (selectedTableId === tableId && selectedCellCoords.length) ? selectedCellCoords[selectedCellCoords.length - 1] : null;
+      const insertCol = activePt ? Math.min(activePt.c + 1, colCount) : colCount;
+
+      tbl.rows.forEach((row, rIdx) => {
+        row.splice(insertCol, 0, {
+          text: rIdx === 0 ? `Col ${colCount + 1}` : '',
+          rowspan: 1,
+          colspan: 1,
+          hidden: false,
+          isHeader: rIdx === 0
+        });
+      });
+      selectedTableId = tableId;
+      selectedCellCoords = [{ r: 0, c: insertCol }];
+      saveState();
+      renderMainView();
+    }
+
+    function deleteTableColumn(moduleId, docId, tableId) {
+      if (!canEdit()) return;
+      const mod = state.modules.find(m => m.id === moduleId);
+      if (!mod) return;
+      const doc = ensureModuleDocs(mod).find(d => d.id === docId);
+      if (!doc) return;
+      const tbl = ensureDocTables(doc).find(t => t.id === tableId);
+      if (!tbl || !tbl.rows[0] || tbl.rows[0].length <= 1) return;
+
+      const activePt = (selectedTableId === tableId && selectedCellCoords.length) ? selectedCellCoords[selectedCellCoords.length - 1] : null;
+      const delCol = activePt ? activePt.c : tbl.rows[0].length - 1;
+
+      tbl.rows.forEach(row => {
+        row.splice(delCol, 1);
+      });
+      selectedTableId = tableId;
+      selectedCellCoords = [{ r: 0, c: Math.max(0, Math.min(delCol, tbl.rows[0].length - 1)) }];
+      saveState();
+      renderMainView();
+    }
+
+    function mergeSelectedTableCells(moduleId, docId, tableId) {
+      if (!canEdit()) return;
+      const mod = state.modules.find(m => m.id === moduleId);
+      if (!mod) return;
+      const doc = ensureModuleDocs(mod).find(d => d.id === docId);
+      if (!doc) return;
+      const tbl = ensureDocTables(doc).find(t => t.id === tableId);
+      if (!tbl) return;
+
+      if (selectedTableId !== tableId || selectedCellCoords.length < 2) {
+        alert('Hold Shift or Ctrl/Cmd and click 2 or more adjacent cells in this table first, then click Merge Cells.');
+        return;
+      }
+
+      const rMin = Math.min(...selectedCellCoords.map(p => p.r));
+      const rMax = Math.max(...selectedCellCoords.map(p => p.r));
+      const cMin = Math.min(...selectedCellCoords.map(p => p.c));
+      const cMax = Math.max(...selectedCellCoords.map(p => p.c));
+
+      const master = tbl.rows[rMin] && tbl.rows[rMin][cMin];
+      if (!master) return;
+
+      const collectedTexts = [];
+      for (let r = rMin; r <= rMax; r++) {
+        for (let c = cMin; c <= cMax; c++) {
+          const cell = tbl.rows[r] && tbl.rows[r][c];
+          if (cell && !cell.hidden && cell.text && cell.text.trim()) {
+            collectedTexts.push(cell.text.trim());
+          }
+          if (cell && !(r === rMin && c === cMin)) {
+            cell.hidden = true;
+            cell.rowspan = 1;
+            cell.colspan = 1;
+          }
+        }
+      }
+
+      master.hidden = false;
+      master.rowspan = rMax - rMin + 1;
+      master.colspan = cMax - cMin + 1;
+      if (collectedTexts.length > 0) {
+        master.text = collectedTexts.join(' / ');
+      }
+
+      selectedCellCoords = [{ r: rMin, c: cMin }];
+      saveState();
+      renderMainView();
+    }
+
+    function renderDocTablesBlock(moduleId, docId, doc, editable) {
+      const tables = ensureDocTables(doc);
+      if (!tables.length) return '';
+
+      return `
+        <div class="a4-tables-stack">
+          ${tables.map(tbl => `
+            <div class="a4-custom-table-card">
+              ${editable ? `
+                <div class="a4-table-toolbar no-print">
+                  <button type="button" class="a4-tool-btn" onclick="addTableRow('${moduleId}', '${docId}', '${tbl.id}')">+ Row</button>
+                  <button type="button" class="a4-tool-btn danger" onclick="deleteTableRow('${moduleId}', '${docId}', '${tbl.id}')">- Row</button>
+                  <button type="button" class="a4-tool-btn" onclick="addTableColumn('${moduleId}', '${docId}', '${tbl.id}')">+ Col</button>
+                  <button type="button" class="a4-tool-btn danger" onclick="deleteTableColumn('${moduleId}', '${docId}', '${tbl.id}')">- Col</button>
+                  <button type="button" class="a4-tool-btn active-merge" onclick="mergeSelectedTableCells('${moduleId}', '${docId}', '${tbl.id}')">Merge Selected</button>
+                  <button type="button" class="a4-tool-btn danger" style="margin-left:auto;" onclick="deleteTableFromDoc('${moduleId}', '${docId}', '${tbl.id}')">Remove Table</button>
+                </div>
+              ` : ''}
+              <table class="a4-data-table">
+                <tbody>
+                  ${tbl.rows.map((row, rIdx) => `
+                    <tr>
+                      ${row.map((cell, cIdx) => {
+                        if (cell.hidden) return '';
+                        const isSel = selectedTableId === tbl.id && selectedCellCoords.some(pt => pt.r === rIdx && pt.c === cIdx);
+                        const tag = cell.isHeader ? 'th' : 'td';
+                        const rs = cell.rowspan > 1 ? ` rowspan="${cell.rowspan}"` : '';
+                        const cs = cell.colspan > 1 ? ` colspan="${cell.colspan}"` : '';
+                        return `<${tag}${rs}${cs} data-tbl="${tbl.id}" data-r="${rIdx}" data-c="${cIdx}" class="${isSel ? 'a4-cell-selected' : ''}" contenteditable="${editable ? 'true' : 'false'}" onclick="selectTableCell(event, '${tbl.id}', ${rIdx}, ${cIdx})" ${editable ? `oninput="updateTableCellText('${moduleId}', '${docId}', '${tbl.id}', ${rIdx}, ${cIdx}, this)"` : ''}>${escapeHtml(cell.text || '')}</${tag}>`;
+                      }).join('')}
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+
+    function toggleDocHeaderVisibility(moduleId, docId, showHeader) {
+      if (!canEdit()) return;
+      const mod = state.modules.find(m => m.id === moduleId);
+      if (!mod) return;
+      const doc = ensureModuleDocs(mod).find(d => d.id === docId);
+      if (!doc) return;
+      doc.hideHeader = !Boolean(showHeader);
+      doc.updatedAt = new Date().toISOString().slice(0, 10);
+      saveState();
+      renderMainView();
+    }
+
+    function renderDocBuilderView(moduleId) {
+      const mod = state.modules.find(m => m.id === moduleId);
+      if (!mod) return renderModuleBoxesHome(getCurrentUser());
+      const docs = ensureModuleDocs(mod);
+      if (!docs.length) {
+        const fresh = createBlankDocObject(mod);
+        docs.push(fresh);
+      }
+      const activeDoc = docs.find(d => d.id === activeDocId) || docs[0];
+      activeDocId = activeDoc.id;
+      const editable = canEdit();
+      const headerVisible = !Boolean(activeDoc.hideHeader);
+
+      return `
+        <div class="hero-strip no-print">
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+              <span style="font-size:1.35rem;">${escapeHtml(mod.icon || '📁')}</span>
+              <h1>${escapeHtml(mod.name)} — A4 Document</h1>
+            </div>
+            <p>Standard A4 layout with toggleable header structure. Edit fields, remove header, or show it again anytime.</p>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openModuleDetail('${mod.id}')">← Module Entries</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="goHomeModules()">All Modules</button>
+          </div>
+        </div>
+
+        <div class="doc-workspace">
+          <div class="card no-print">
+            <div class="card-header">
+              <div class="card-title">Document Controls</div>
+            </div>
+
+            <div class="action-row" style="margin-bottom:14px;">
+              ${canAdd() ? `
+                <button type="button" class="btn btn-primary btn-sm" onclick="createNewDocInModule('${mod.id}')">+ New A4 Doc</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="triggerDocFileUpload('${mod.id}')">Upload File</button>
+              ` : ''}
+              ${canEdit() ? `
+                <button type="button" class="btn btn-secondary btn-sm" onclick="addTableToDoc('${mod.id}', '${activeDoc.id}')">+ Add Table</button>
+              ` : ''}
+              <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">Print / Save PDF</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="exportDocAsHtmlFile('${mod.id}', '${activeDoc.id}')">Save A4 HTML</button>
+            </div>
+
+            ${docs.length > 1 ? `
+              <div class="form-group">
+                <label class="form-label" for="docSelector">Saved Docs in ${escapeHtml(mod.name)}</label>
+                <select id="docSelector" class="form-select" onchange="selectActiveDoc('${mod.id}', this.value)">
+                  ${docs.map(d => `<option value="${d.id}" ${d.id === activeDoc.id ? 'selected' : ''}>${escapeHtml(d.docNumber)} — ${escapeHtml(d.docName)}</option>`).join('')}
+                </select>
+              </div>
+            ` : ''}
+
+            <div class="form-group" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-input);">
+              <div>
+                <div class="form-label" style="margin-bottom:2px;">A4 Document Header</div>
+                <div style="font-size:0.76rem;color:var(--text-muted);">${headerVisible ? 'Header is visible on sheet' : 'Header removed from sheet'}</div>
+              </div>
+              <div class="action-row">
+                <button type="button" class="btn ${headerVisible ? 'btn-primary' : 'btn-secondary'} btn-sm" ${editable ? `onclick="toggleDocHeaderVisibility('${mod.id}', '${activeDoc.id}', true)"` : 'disabled'}>Show Header</button>
+                <button type="button" class="btn ${!headerVisible ? 'btn-accent' : 'btn-secondary'} btn-sm" ${editable ? `onclick="toggleDocHeaderVisibility('${mod.id}', '${activeDoc.id}', false)"` : 'disabled'}>Remove Header</button>
+              </div>
+            </div>
+
+            ${headerVisible ? `
+              <div class="form-group">
+                <label class="form-label" for="docCompanyInput">Header Banner</label>
+                <input type="text" id="docCompanyInput" class="form-control" value="${escapeAttr(activeDoc.companyTitle || '')}" ${editable ? `oninput="syncDocFromInputs('${mod.id}', '${activeDoc.id}')"` : 'disabled'} />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="docNameInput">Document Name</label>
+                <input type="text" id="docNameInput" class="form-control" value="${escapeAttr(activeDoc.docName || '')}" ${editable ? `oninput="syncDocFromInputs('${mod.id}', '${activeDoc.id}')"` : 'disabled'} />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="docNumberInput">Document Number</label>
+                <input type="text" id="docNumberInput" class="form-control" value="${escapeAttr(activeDoc.docNumber || '')}" ${editable ? `oninput="syncDocFromInputs('${mod.id}', '${activeDoc.id}')"` : 'disabled'} />
+              </div>
+
+              <div class="grid-2" style="grid-template-columns:1fr 1fr;gap:10px;">
+                <div class="form-group">
+                  <label class="form-label" for="docVersionInput">Version</label>
+                  <input type="text" id="docVersionInput" class="form-control" value="${escapeAttr(activeDoc.version || '')}" ${editable ? `oninput="syncDocFromInputs('${mod.id}', '${activeDoc.id}')"` : 'disabled'} />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="docRevDateInput">Date of Revision</label>
+                  <input type="text" id="docRevDateInput" class="form-control" value="${escapeAttr(activeDoc.revisionDate || '')}" ${editable ? `oninput="syncDocFromInputs('${mod.id}', '${activeDoc.id}')"` : 'disabled'} />
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          <div>
+            <div class="a4-sheet">
+              ${headerVisible ? renderA4HeaderTable(activeDoc) : ''}
+              <div
+                id="a4BodyEditable"
+                class="a4-doc-body"
+                contenteditable="${editable ? 'true' : 'false'}"
+                ${editable ? `oninput="syncDocFromInputs('${mod.id}', '${activeDoc.id}')"` : ''}
+              >${escapeHtml(activeDoc.bodyText || '')}</div>
+              ${renderDocTablesBlock(mod.id, activeDoc.id, activeDoc, editable)}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMainView() {
+      const container = document.getElementById('mainContainer');
+      const user = getCurrentUser();
+      if (!user) return;
+
+      if (currentView === 'home') {
+        container.innerHTML = renderModuleBoxesHome(user);
+      } else if (currentView === 'module') {
+        container.innerHTML = renderModuleWorkspace(selectedModuleId);
+      } else if (currentView === 'doc-builder') {
+        container.innerHTML = renderDocBuilderView(selectedModuleId);
+      } else if (currentView === 'settings:profile') {
+        container.innerHTML = renderProfileSettings(user);
+      } else if (currentView === 'settings:user-access' && isAdmin()) {
+        container.innerHTML = renderUserAccessSettings();
+      } else if (currentView === 'settings:cloud-brand' && isAdmin()) {
+        container.innerHTML = renderCloudBrandSettings();
+      } else if (currentView === 'settings:notifications' && isAdmin()) {
+        container.innerHTML = renderNotificationsPage();
+      } else {
+        container.innerHTML = renderModuleBoxesHome(user);
+      }
+    }
+
+    function renderModuleBoxesHome(user) {
+      const pendingUsers = isAdmin() ? state.users.filter(u => u.status === 'pending').length : 0;
+
+      return `
+        <div class="hero-strip">
+          <div>
+            <h1>${escapeHtml(state.branding.companyName)} Quality Modules</h1>
+            <p>Welcome, ${escapeHtml(user.name)} — tap any module box to open.</p>
+          </div>
+          <div class="action-row">
+            ${canAdd() ? `
+              <button type="button" class="btn btn-primary" onclick="openAddModuleModal()">
+                <span>+</span> <span>Add Module</span>
+              </button>
+            ` : ''}
+          </div>
+        </div>
+
+        ${pendingUsers > 0 ? `
+          <div class="alert-box alert-info" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <span><strong>${pendingUsers}</strong> new account(s) waiting for approval.</span>
+            <button type="button" class="btn btn-accent btn-sm" onclick="openSettingsPage('user-access')">Manage Users</button>
+          </div>
+        ` : ''}
+
+        <div class="module-grid">
+          ${state.modules.map(mod => `
+            <div class="module-box" role="button" tabindex="0" onclick="openModuleDetail('${mod.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModuleDetail('${mod.id}');}">
+              <div class="module-box-top">
+                <div class="module-icon-badge">${escapeHtml(mod.icon || '📁')}</div>
+                <div class="module-top-right">
+                  <span class="module-count-pill">${mod.items.length} ${mod.items.length === 1 ? 'Entry' : 'Entries'}</span>
+                  ${renderModuleThreeDotsMenu(mod.id)}
+                </div>
+              </div>
+              <div>
+                <h3>${escapeHtml(mod.name)}</h3>
+                <p>${escapeHtml(mod.description || '')}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderModuleWorkspace(moduleId) {
+      const mod = state.modules.find(m => m.id === moduleId);
+      if (!mod) return renderModuleBoxesHome(getCurrentUser());
+
+      return `
+        <div class="hero-strip">
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+              <span style="font-size:1.35rem;">${escapeHtml(mod.icon || '📁')}</span>
+              <h1>${escapeHtml(mod.name)}</h1>
+            </div>
+            <p>${escapeHtml(mod.description || '')}</p>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openDocBuilder('${mod.id}')">Prepare A4 Doc</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="goHomeModules()">← All Modules</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">${escapeHtml(mod.name)} Records (${mod.items.length})</div>
+            ${canAdd() ? `
+              <button type="button" class="btn btn-primary btn-sm" onclick="addModuleItem('${mod.id}')">+ Add Entry</button>
+            ` : ''}
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID / Code</th>
+                  <th>Title / Details</th>
+                  <th>Info</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                  ${canEdit() ? '<th>Actions</th>' : ''}
+                </tr>
+              </thead>
+              <tbody>
+                ${mod.items.length === 0 ? `
+                  <tr>
+                    <td colspan="${canEdit() ? 6 : 5}" style="color:var(--text-muted);text-align:center;padding:24px;">
+                      No entries in this module yet.
+                    </td>
+                  </tr>
+                ` : mod.items.map((item, idx) => `
+                  <tr>
+                    <td><strong>${escapeHtml(item.code)}</strong></td>
+                    <td>${escapeHtml(item.title)}</td>
+                    <td>${escapeHtml(item.meta)}</td>
+                    <td><span class="badge badge-neutral">${escapeHtml(item.status)}</span></td>
+                    <td>${escapeHtml(item.date)}</td>
+                    ${canEdit() ? `
+                      <td>
+                        <div class="action-row">
+                          <button type="button" class="btn btn-secondary btn-sm" onclick="editModuleItem('${mod.id}', ${idx})">Edit</button>
+                          <button type="button" class="btn btn-ghost btn-sm" onclick="deleteModuleItem('${mod.id}', ${idx})">Delete</button>
+                        </div>
+                      </td>
+                    ` : ''}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProfileSettings(user) {
+      return `
+        <div class="hero-strip">
+          <div>
+            <h1>My Profile &amp; Security</h1>
+            <p>Manage your account details, password, and 8-digit recovery PIN.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="goHomeModules()">← Back to Modules</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Profile Details</div></div>
+            <form onsubmit="saveProfileDetails(event)">
+              <div class="form-group">
+                <label class="form-label" for="profName">Full Name</label>
+                <input type="text" id="profName" class="form-control" value="${escapeAttr(user.name)}" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profDept">Department</label>
+                <input type="text" id="profDept" class="form-control" value="${escapeAttr(user.department || '')}" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-control" value="${escapeAttr(user.email)}" disabled />
+              </div>
+              <button type="submit" class="btn btn-primary">Save Profile</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><div class="card-title">Password &amp; Recovery PIN</div></div>
+            <form onsubmit="saveSecuritySettings(event)">
+              <div class="form-group">
+                <label class="form-label" for="secNewPass">New Password</label>
+                <input type="password" id="secNewPass" class="form-control" minlength="6" placeholder="Leave blank to keep unchanged" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="secPin">8-Digit Recovery PIN</label>
+                <div style="display:flex;gap:8px;">
+                  <input type="text" id="secPin" class="form-control" pattern="\d{8}" maxlength="8" value="${escapeAttr(user.pin || '')}" placeholder="8-digit PIN" />
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="generateRecoveryPin('secPin')">Generate</button>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Update Security</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveProfileDetails(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
+      user.name = document.getElementById('profName').value.trim();
+      user.department = document.getElementById('profDept').value.trim();
+      saveState();
+      updateHeaderUser(user);
+      alert('Profile saved.');
+    }
+
+    function saveSecuritySettings(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
+      const pass = document.getElementById('secNewPass').value;
+      const pin = document.getElementById('secPin').value.trim();
+      if (pin && !/^\d{8}$/.test(pin)) {
+        alert('Recovery PIN must be 8 digits.');
+        return;
+      }
+      if (pass) user.password = pass;
+      if (pin) user.pin = pin;
+      saveState();
+      alert('Security settings updated.');
+    }
+
+    function renderUserAccessSettings() {
+      return `
+        <div class="hero-strip">
+          <div>
+            <h1>User Access &amp; Approvals</h1>
+            <p>Approve user accounts and assign module access permissions.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="goHomeModules()">← Back to Modules</button>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Department</th>
+                  <th>Status</th>
+                  <th>Module Access</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${state.users.map(u => {
+                  const isAdminRow = u.role === 'admin';
+                  return `
+                    <tr>
+                      <td><strong>${escapeHtml(u.name)}</strong></td>
+                      <td>${escapeHtml(u.email)}</td>
+                      <td>${escapeHtml(u.department || '-')}</td>
+                      <td><span class="badge ${u.status === 'active' ? 'badge-success' : 'badge-warning'}">${u.status === 'active' ? 'Active' : 'Pending'}</span></td>
+                      <td>
+                        ${isAdminRow ? '<span class="badge badge-neutral">Administrator</span>' : `
+                          <select class="form-select" style="width:auto;padding:5px 8px;font-size:0.82rem;" onchange="updateUserAccess('${u.id}', this.value)">
+                            <option value="view_only" ${u.accessLevel === 'view_only' ? 'selected' : ''}>View Only</option>
+                            <option value="add_only" ${u.accessLevel === 'add_only' ? 'selected' : ''}>Add Only</option>
+                            <option value="editor" ${u.accessLevel === 'editor' ? 'selected' : ''}>Module Editor</option>
+                          </select>
+                        `}
+                      </td>
+                      <td>
+                        ${isAdminRow ? '—' : `
+                          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleUserApproval('${u.id}')">
+                            ${u.status === 'active' ? 'Suspend' : 'Approve'}
+                          </button>
+                        `}
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateUserAccess(userId, level) {
+      if (!isAdmin()) return;
+      const u = state.users.find(x => x.id === userId);
+      if (!u || u.role === 'admin') return;
+      u.accessLevel = level;
+      saveState();
+      renderMainView();
+    }
+
+    function toggleUserApproval(userId) {
+      if (!isAdmin()) return;
+      const u = state.users.find(x => x.id === userId);
+      if (!u || u.role === 'admin') return;
+      u.status = u.status === 'active' ? 'pending' : 'active';
+      saveState();
+      renderMainView();
+    }
+
+    function renderCloudBrandSettings() {
+      const b = state.branding;
+      return `
+        <div class="hero-strip">
+          <div>
+            <h1>Branding &amp; Cloud Sync</h1>
+            <p>Configure company identity, theme colors, logo, and database synchronization.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="goHomeModules()">← Back to Modules</button>
+        </div>
+
+        <div class="card">
+          <form onsubmit="saveCloudBrandSettings(event)">
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="brandCompany">Company Name</label>
+                <input type="text" id="brandCompany" class="form-control" value="${escapeAttr(b.companyName)}" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="brandSubtitle">Subtitle</label>
+                <input type="text" id="brandSubtitle" class="form-control" value="${escapeAttr(b.plantSubtitle)}" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="brandPrimary">Primary Color</label>
+                <input type="color" id="brandPrimary" class="form-control" style="height:42px;padding:4px;" value="${escapeAttr(b.primaryColor)}" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="brandAccent">Accent Color</label>
+                <input type="color" id="brandAccent" class="form-control" style="height:42px;padding:4px;" value="${escapeAttr(b.accentColor)}" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="brandLogo">Company Logo Image</label>
+              <input type="file" id="brandLogo" class="form-control" accept="image/*" onchange="handleLogoUpload(event)" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="brandFirebase">Firebase Realtime Database URL</label>
+              <input type="url" id="brandFirebase" class="form-control" value="${escapeAttr(b.firebaseUrl)}" placeholder="https://your-project-default-rtdb.firebasedatabase.app" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="brandLiveUrl">App URL</label>
+              <input type="url" id="brandLiveUrl" class="form-control" value="${escapeAttr(b.liveAppUrl)}" />
+            </div>
+
+            <div class="action-row">
+              <button type="submit" class="btn btn-primary">Save Settings</button>
+              <button type="button" class="btn btn-secondary" onclick="pullFromFirebase(true)">Sync Now</button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        state.branding.logoDataUrl = e.target.result;
+        applyBranding();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveCloudBrandSettings(e) {
+      e.preventDefault();
+      if (!isAdmin()) return;
+      state.branding.companyName = document.getElementById('brandCompany').value.trim();
+      state.branding.plantSubtitle = document.getElementById('brandSubtitle').value.trim();
+      state.branding.primaryColor = document.getElementById('brandPrimary').value;
+      state.branding.accentColor = document.getElementById('brandAccent').value;
+      state.branding.firebaseUrl = document.getElementById('brandFirebase').value.trim() || DEFAULT_FIREBASE_URL;
+      state.branding.liveAppUrl = document.getElementById('brandLiveUrl').value.trim() || DEFAULT_LIVE_APP_URL;
+      applyBranding();
+      saveState(true);
+      alert('Settings saved.');
+    }
+
+    function renderNotificationsPage() {
+      return `
+        <div class="hero-strip">
+          <div>
+            <h1>Notification Logs</h1>
+            <p>Account registration and system activity history.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="goHomeModules()">← Back to Modules</button>
+        </div>
+
+        <div class="card">
+          ${state.notifications.length === 0 ? `
+            <p style="color:var(--text-muted);font-size:0.88rem;">No activity logs yet.</p>
+          ` : `
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Event</th>
+                    <th>Details</th>
+                    <th>Timestamp</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${state.notifications.map(n => `
+                    <tr>
+                      <td><strong>${escapeHtml(n.title)}</strong></td>
+                      <td>${escapeHtml(n.detail)}</td>
+                      <td>${escapeHtml(n.time)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, '&#39;');
+    }
+
+    (function init() {
+      applyBranding();
+      syncAuthTabsVisibility();
+      const user = getCurrentUser();
+      if (user && user.status === 'active') {
+        enterApp();
+      } else {
+        switchAuthTab('signin');
+      }
+      if (state.branding.firebaseUrl) {
+        pullFromFirebase(false);
+      }
+    })();
+  </script>
+</body>
+</html>
